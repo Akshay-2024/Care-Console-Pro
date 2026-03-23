@@ -14,8 +14,8 @@ On our website, we give you a well dedicated Medical record saver.Our website is
 
 # Key features
 
+# User-friendly
 # 24/7 Support Bot
 # Secure Data Storage
 # Access Anywhere
-# Medicine Reminder App
 # Easy document management
