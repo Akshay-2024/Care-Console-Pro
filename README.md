@@ -13,8 +13,9 @@ If you forget you password, you can change it from profile option.
 On our website, we give you a well dedicated Medical record saver.Our website is well secured you can trust at most.If any fault is occur on our website we have the full responsibility to solve that problem. So your documents are safe on our website.
 
 # Key features
-24/7 Support Bot
-Secure Data Storage
-Access Anywhere
-Medicine Reminder App
-Easy document management
+
+# 24/7 Support Bot
+# Secure Data Storage
+# Access Anywhere
+# Medicine Reminder App
+# Easy document management
