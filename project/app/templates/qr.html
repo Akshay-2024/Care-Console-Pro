@@ -1,0 +1,196 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR CODE | Care Console Pro</title>
+    <link rel="shortcut icon" href="{% static 'logowithout.png' %}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #121212;
+            color: white;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(120deg, rgb(69, 212, 255), rgb(241, 32, 241));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding-top: 100px;
+            
+        }
+
+        h2, h3 span {
+            font-size: 1.5rem;
+            background: linear-gradient(270deg, rgb(69, 212, 255), rgb(241, 32, 241));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 10px;
+        }
+
+        .loader {
+            height: 30px;
+            width: 30px;
+            border-radius: 80% 20%;
+            border: 6px solid white;
+            border-top-color: red;
+            animation: spin 0.4s ease-in-out infinite;
+            border-bottom-color: rgb(254, 253, 253);
+            border-left-color: transparent;
+            border-right-color: transparent;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .qrbox {
+            width: 260px;
+            height: 260px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qrbox img {
+            width: 80%;
+        }
+
+        ol {
+            text-align: left;
+            max-width: 690px;
+            background: rgba(255, 255, 255, 0.059);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        li::before {
+            content: "✔";
+            color: rgb(69, 212, 255);
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2, h3 { font-size: 1.3rem; }
+            .qrbox { width: 220px; height: 220px; }
+            ol { max-width: 90%; }
+        }
+
+        #content {
+            display: none;
+        }
+        .loader {
+            height: 30px;
+            width: 30px;
+            border-radius: 80% 20%;
+            border: 6px solid white;
+            border-top-color: red;
+            animation: spin 0.4s ease-in-out infinite;
+            border-bottom-color: rgb(254, 253, 253);
+            border-left-color: transparent;
+            border-right-color: transparent;
+            z-index:9999;
+            
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .overflow{
+
+          overflow: hidden;
+        }
+    </style>
+    <script>
+      setTimeout(function() {
+          document.body.classList.remove("overflow")
+          document.getElementById('loader').style.display = 'none'; 
+          document.getElementById('flxload').style.display = 'none';  
+          document.getElementById('content').style.display = 'block';
+      
+      }, 2000);  
+    </script>
+</head>
+<body class="overflow">
+  <div class="flxload" id="flxload"><div class="loader" id="loader"></div></div>
+
+    <div id="content">
+        <h1>Scan to Download Care Console Pro App</h1>
+
+        <h2>Instructions</h2>
+        <ol>
+            <h3>📱 <span>Using the Camera App:</span></h3>
+            <ul>
+                <li>Open your camera app.</li>
+                <li>Point the camera at the QR code.</li>
+                <li>The QR code will be automatically detected, and a notification will appear.</li>
+                <li>Tap the notification to open the link or download the &nbsp;<u> Care Console Pro </u>&nbsp; app.</li>
+            </ul>
+
+            <h3>OR</h3>
+
+            <h3> 🔍 <span>Using Google Lens:</span></h3>
+            <ul>
+                <li>Open Google Lens or Google Assistant and tap the Lens icon.</li>
+                <li>Point the camera at the QR code.</li>
+                <li>The app will recognize the QR code and show the download link.</li>
+            </ul>
+        </ol>
+
+        <div class="container">
+            <div class="qrbox">
+                <img src="{% static 'qr.png' %}" alt="QR Code">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            document.getElementById('loader').style.display = 'none'; 
+            document.getElementById('content').style.display = 'block';  
+        }, 5000);  
+    </script>
+
+</body>
+</html>

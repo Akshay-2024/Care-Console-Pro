@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload File</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .upload-container {
+            background-color: white;
+            width: 90%;
+            max-width: 600px;
+            margin: 15px auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input[type="text"],
+        textarea,
+        input[type="file"] {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: auto;
+        }
+
+        button {
+            background: linear-gradient(270deg, rgb(69, 212, 255),rgb(241, 32, 241));
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        a.back-home {
+            color: #007bff;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a.back-home:hover {
+            text-decoration:none;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="upload-container">
+        <h2>Upload a File</h2>
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+
+            <label for="title">Title:</label>
+            <input type="text" name="title" id="title" required>
+
+            <label for="description">Description:</label>
+            <textarea name="description" id="description" required></textarea>
+
+            <label for="file">File:</label>
+            <input type="file" name="file" id="file" required>
+
+            <button type="submit">Upload</button>
+        </form>
+
+        <br>
+        <a href="{% url 'home' %}" class="back-home" id="backToHome">← Back to Home</a>
+    </div>
+
+
+</body>
+</html>

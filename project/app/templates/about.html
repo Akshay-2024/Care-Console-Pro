@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% block title %}About Us{% endblock title %}
+{% block content %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+
+    <style>
+        .flxload{
+  background-color: black;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+              .shade3
+          {
+            color: #ff0000 !important;
+          }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #121212;
+            color: white;
+            padding-bottom: 60px;
+
+        }
+
+        .hero {
+            background: url("{% static 'bg21.png' %}") center/cover no-repeat;
+            width: 100%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 0px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            background: linear-gradient(120deg, rgb(69, 212, 255), rgb(241, 32, 241));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 10px auto;
+            line-height: 1.6;
+        }
+
+        .info-container {
+            width: 90%;
+            max-width: 1100px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            backdrop-filter: blur(10px);
+            box-shadow: 0px 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            color: #ffbb00;
+        }
+
+        .vision-section {
+            background: url("{% static 'bg31.png' %}") center/cover no-repeat;
+            width: 100%;
+            padding: 60px 0px;
+            text-align: center;
+        }
+
+        .vision-title {
+            font-size: 2rem;
+            background: linear-gradient(120deg, #ffbb00, rgb(241, 32, 241));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .vision-text {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .values-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            width: 90%;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            height: 300px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0px 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .value-card h3 {
+            color: #ffbb00;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .info-container {
+                width: 95%;
+            }
+            .values-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .bx{
+          display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            
+
+        }
+        #content {
+            display: none;
+            overflow-y: hidden;
+        }
+        .loader {
+            height: 30px;
+            width: 30px;
+            border-radius: 80% 20%;
+            border: 6px solid white;
+            border-top-color: red;
+            animation: spin 0.4s ease-in-out infinite;
+            border-bottom-color: rgb(254, 253, 253);
+            border-left-color: transparent;
+            border-right-color: transparent;
+        }
+        .overflow{
+            overflow: hidden;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script>
+        setTimeout(function() {
+            document.body.classList.remove("overflow")
+            document.getElementById('loader').style.display = 'none'; 
+            document.getElementById('flxload').style.display = 'none';  
+            document.getElementById('content').style.display = 'block';
+        
+        }, 2000);  
+      </script>
+</head>
+
+<body class="overflow">
+    <div class="flxload" id="flxload"><div class="loader" id="loader"></div></div>
+    <div class="bx">
+      <div class="hero">
+        <h1>About Us</h1>
+        <p>We are a cutting-edge digital health company focused on empowering individuals to take control of their medical data.</p>
+    </div>
+
+    <div class="info-container">
+        <div class="info-card">
+            <h3>Who We Are</h3>
+            <p>We provide a secure platform for managing and accessing medical records, improving health outcomes through technology.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>What We Do</h3>
+            <p>We aim to simplify healthcare by offering a seamless, technology-driven approach to managing personal health data.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Why We Do It</h3>
+            <p>We are passionate about improving healthcare accessibility, ensuring privacy, and making healthcare more efficient for everyone.</p>
+        </div>
+    </div>
+
+    <div class="vision-section">
+        <h2 class="vision-title">Our Vision</h2>
+        <p class="vision-text">To revolutionize healthcare by creating a world where medical records are universally accessible, empowering individuals to make informed decisions about their health while ensuring absolute privacy and security.</p>
+    </div>
+
+    <h2 class="vision-title">Our Core Values</h2>
+    <div class="values-container">
+        <div class="value-card">
+            <h3>Privacy & Security</h3>
+            <p>we prioritize the safety and confidentiality of your data by implementing advanced encryption methods and adhering to the highest standards of security. Our robust security infrastructure ensures that sensitive information is protected from unauthorized access at all stages — from collection to storage and transmission.</p>
+        </div>
+
+        <div class="value-card">
+            <h3>Accessibility for All</h3>
+            <p>we believe healthcare is a fundamental right, not a privilege, and everyone should have equal access to essential healthcare services. Our platform is designed with inclusivity in mind, ensuring that users of all abilities, backgrounds, and technological expertise can navigate and benefit from our services.</p>
+        </div>
+
+        <div class="value-card">
+            <h3>Transparency & Trust</h3>
+            <p>we believe that trust is the foundation of every relationship, especially when it comes to healthcare. That's why we prioritize complete transparency in how we handle your data, ensuring that you have full control over your personal and health information.</p>
+        </div>
+
+    </div>
+    </div>
+
+</body>
+</html>
+
+{% endblock content %}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+
+        body {
+            background: #f4f4f9;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #0056b3;
+        }
+
+   
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .file-list li {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .file-list a {
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #007bff;
+            color: #fff;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .logout {
+            background: #dc3545;
+        }
+
+        .logout:hover {
+            background: #c82333;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+        }
+        .btn{
+            background: linear-gradient(270deg, rgb(69, 212, 255),rgb(241, 32, 241)) !important; 
+        }
+    </style>
+</head>
+<body>
+    <div class="loader" id="loader"></div>
+    <div class="container">
+        <h2>Welcome, {{ request.user.username }}</h2>
+        <a href="{% url 'logout' %}" class="btn logout">Logout</a>
+
+        <h3>Your Uploaded Files:</h3>
+        
+        <ul class="file-list">
+            {% for file in user_files %}
+                <li>
+                    <strong>{{ file.title }}</strong> - {{ file.description }}<br>
+                    <a href="{{ file.file.url }}" >📂 {{ file.file.name }}</a><br>
+                    <a href="{% url 'update_file' file.id %}">✏ Edit</a> | 
+                    <a href="{% url 'delete_file' file.id %}" onclick="return confirm('Are you sure ?')">❌ Delete</a>
+                </li>
+                <hr>
+            {% empty %}
+                <li>No files uploaded yet.</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'upload_file' %}" class="btn">Upload a File</a>
+    </div>
+
+</body>
+</html>

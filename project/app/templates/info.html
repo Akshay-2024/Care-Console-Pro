@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFO</title>
+    <link rel="shortcut icon" href="{% static 'logowithout.png' %}" type="image/x-icon">
+    <style>
+        body{
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+        h1{
+            font-size: 4em;
+            padding-bottom: 70px;
+        }
+        img {
+            width: 250px;
+
+        }
+        .flx{
+            display: flex;
+            justify-content: space-around;
+            background: linear-gradient(270deg, rgb(69, 212, 255), rgb(69, 212, 255), rgb(69, 212, 255),rgb(241, 32, 241));            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            
+        }
+        .bximg{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 97.5vh;
+            filter: drop-shadow(2px 2px 2px  rgb(69, 212, 255))drop-shadow(-2px -2px 2px  rgb(241, 32, 241))
+ 
+        }
+        p{
+            font-size: x-large;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        @media (max-width: 600px) {
+            .flx{
+
+                flex-direction: column;
+
+
+            }
+            p{
+                font-size:1em;
+            }
+
+        }
+        #content {
+            display: none;
+            overflow-y: hidden;
+        }
+        .loader {
+            height: 30px;
+            width: 30px;
+            border-radius: 80% 20%;
+            border: 6px solid white;
+            border-top-color: red;
+            animation: spin 0.4s ease-in-out infinite;
+            border-bottom-color: rgb(254, 253, 253);
+            border-left-color: transparent;
+            border-right-color: transparent;
+        }
+        .overflow{
+            overflow: hidden;
+            height: 100vh;
+
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script>
+        setTimeout(function() {
+            document.body.classList.remove("overflow")
+            document.getElementById('loader').style.display = 'none'; 
+            document.getElementById('flxload').style.display = 'none';  
+            document.getElementById('content').style.display = 'block';
+        
+        }, 2000);  
+      </script>
+</head>
+<body class="overflow">
+  <div class="flxload" id="flxload"><div class="loader" id="loader"></div></div>
+<div class="flx" id="content">
+    <div class="bx">    
+        <h1>Our Contact Details</h1>
+        <p>CARECONSOLEPRO@GMAIL.COM</p>
+        <p>8281580399,9037606451</p>
+        <p>CARECONSOLE TECHNOLOGIES,THIRUVANANTHAPURAM,KERALA 695013</p></div>
+
+    <div class="bximg"><img src="{% static 'info.png' %}" alt=""></div>
+</div>
+</body>
+</html>

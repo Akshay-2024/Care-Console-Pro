@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            
+            background-color: #f4f4f4; 
+            z-index: 0;
+        }
+
+
+
+        #chatbox {
+            width: 90%; 
+            max-width: 400px; 
+            height: 400px; 
+            overflow-y: auto; 
+            border-radius: 10px 10px 0px 0px;
+            border: 1px solid #ccc; 
+            padding: 10px 10px 0px 0px; 
+            background: white; 
+            margin: auto;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            display: inline-block;
+            max-width: 75%;
+            word-wrap: break-word;
+        }
+
+        .user {
+            background: rgb(241, 32, 241);
+            color: white;
+            text-align: right;
+            float: right;
+            clear: both;
+        }
+
+        .bot {
+            background: rgb(69, 212, 255);
+            color: black;
+            text-align: left;
+            float: left;
+            clear: both;
+        }
+
+        #inputContainer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background-color: rgb(218, 217, 217);
+            width:26%;
+            margin: auto;
+            padding: 4px 0px;
+            border-radius: 0px 0px 10px 10px;
+            box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.1);
+        }
+
+        #userInput {
+            width: 60%; 
+            max-width: 250px;
+            padding: 10px; 
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btn1 {
+            padding: 10px 15px;
+            border: none;
+            background: linear-gradient(270deg, rgb(69, 212, 255), rgb(241, 32, 241));
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .overflow{
+
+overflow: hidden;
+height: 100vh;
+background-color: black;
+
+}
+.loader {
+            height: 30px;
+            width: 30px;
+            border-radius: 80% 20%;
+            border: 6px solid white;
+            border-top-color: red;
+            animation: spin 0.4s ease-in-out infinite;
+            border-bottom-color: rgb(254, 253, 253);
+            border-left-color: transparent;
+            border-right-color: transparent;
+
+            
+        }
+
+.flxload{
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+#content {
+            display: none;
+
+        }
+        
+.btn2{
+    color: rgb(255, 255, 255);
+    background-color: rgb(148, 148, 148) !important;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    
+}
+.algn{
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+h2{
+    text-align: center;
+}
+</style>
+<script>
+setTimeout(function() {
+document.body.classList.remove("overflow")
+document.getElementById('loader').style.display = 'none'; 
+document.getElementById('flxload').style.display = 'none';  
+document.getElementById('content').style.display = 'block';
+
+}, 2000);  
+</script>
+</head>
+<body class="overflow">
+<div class="flxload" id="flxload"><div class="loader" id="loader"></div></div>
+
+<div id="content">
+
+        <div class="algn"><div><button class="btn2" id="dark" onclick="darkMode()">Dark Mode</button></div></div>
+
+    <h2>Chatbot</h2>
+    <div id="chatbox"></div>
+    <div id="inputContainer">
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button onclick="sendMessage()" class="btn1">Send</button>
+    </div>
+
+    </div>
+    <script>
+        function darkMode() {
+          var content = document.getElementById("content");
+          var chatbox = document.getElementById("chatbox");
+          var button = document.getElementById("dark");
+        
+          if (document.body.style.backgroundColor === "black") {
+            document.body.style.backgroundColor = "white";
+            document.body.style.color = "black";
+            chatbox.style.backgroundColor = "white";
+            content.style.backgroundColor = "white";
+            content.style.color = "black";
+            button.innerHTML = "Dark Mode";
+
+          } else {
+            document.body.style.backgroundColor = "black";
+            document.body.style.color = "white";
+            chatbox.style.backgroundColor = "rgb(31,31,31)";
+            content.style.backgroundColor = "black";
+            content.style.color = "white";
+            button.innerHTML = "Light Mode";
+            button.style.backgroundColor="white"; 
+          }
+        }
+        </script>
+    <script>
+        
+        const API_KEY = "AIzaSyB5D7YtfnkRXXAD78l_YYfmdCcIEk_ysoQ";  
+
+        async function sendMessage() {
+    let userInput = document.getElementById("userInput").value;
+    let chatbox = document.getElementById("chatbox");
+    let loader = document.getElementById("loader");
+
+    if (userInput.trim() === "") return;
+
+    chatbox.innerHTML += `<div class="message user"><strong>You:</strong> ${userInput}</div><br>`;
+    document.getElementById("userInput").value = "";
+
+    chatbox.scrollTop = chatbox.scrollHeight;
+
+    // Full list of symptoms (common and extended)
+    const symptomKeywords = [
+        "fever", "cough", "cold", "sore throat", "runny nose", "headache", "pain", "stomach ache", "chest pain",
+        "chills", "fatigue", "nausea", "vomiting", "dizziness", "shortness of breath", "rash", "sneezing", "diarrhea",
+        "constipation", "bloating", "gas", "cramps", "sensitivity", "itching", "burning", "swelling", "redness",
+        "blurred vision", "vision loss", "hearing loss", "earache", "toothache", "back pain", "joint pain", "muscle pain",
+        "palpitations", "numbness", "tingling", "frequent urination", "painful urination", "blood in urine", "dry mouth",
+        "night sweats", "weight loss", "weight gain", "loss of appetite", "increased appetite", "insomnia", "sleepiness",
+        "anxiety", "depression", "irritability", "confusion", "seizure", "fainting", "bleeding", "bruising", "lump",
+        "abnormal discharge", "itchy eyes", "watery eyes", "photophobia", "sensitivity to light", "hallucinations",
+        "memory loss", "slurred speech", "trouble speaking", "difficulty breathing", "wheezing", "tight chest",
+        "difficulty swallowing", "dry skin", "peeling skin", "yellow skin", "blue lips", "cold extremities"
+    ];
+
+    const isSymptom = symptomKeywords.some(keyword => userInput.toLowerCase().includes(keyword));
+
+    if (!isSymptom) {
+        chatbox.innerHTML += `<div class="message bot"><strong>Bot:</strong> I'm a symptom checker. Please describe your symptoms (e.g., headache, fever, chest pain).</div><br>`;
+        return;
+    }
+
+    loader.style.display = "block";
+    setTimeout(() => loader.style.display = "none", 5000);
+
+    try {
+        let response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: userInput }] }] })
+        });
+
+        let data = await response.json();
+        console.log("API Response:", data);
+
+        let botReply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Error: No response from AI";
+
+        botReply = botReply
+            .replace(/\*\*(.*?)\*\*/g, "<h2>$1</h2>")
+            .replace(/(^|\s)\*(\S(.*?)?\S)\*(?=\s|$)/g, "$1<i>$2</i>")
+            .replace(/\*\s/g, "")
+            .replace(/\. (\S)/g, ".<br><br>$1")
+            .replace(/\s*\*+$/gm, "");
+
+        chatbox.innerHTML += `<div class="message bot"><strong>Bot:</strong> ${botReply}</div><br>`;
+        chatbox.scrollTop = chatbox.scrollHeight;
+    } catch (error) {
+        console.error("Error:", error);
+        chatbox.innerHTML += `<div class="message bot"><strong>Bot:</strong> Error: Failed to get response.</div><br>`;
+    }
+}
+
+    </script>
+
+</body>
+</html>

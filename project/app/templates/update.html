@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update File</title>
+    <style>
+
+        body {
+            background: #f4f4f9;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            text-align: left;
+            display: block;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            height:auto;
+        }
+
+
+        .file-link {
+            display: block;
+            margin: 10px 0;
+            color: #007bff;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .file-link:hover {
+            color: #0056b3;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: linear-gradient(270deg, rgb(69, 212, 255),rgb(241, 32, 241));
+            color: #fff;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 15px;
+            color: #555;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            color: #000;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Update File</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label>Title:</label>
+            <input type="text" name="title" value="{{ file.title }}" required>
+
+            <label>Description:</label>
+            <textarea name="description" required>{{ file.description }}</textarea>
+
+            <label>Current File:</label>
+            <a href="{{ file.file.url }}" target="_blank" class="file-link">📂 {{ file.file.name }}</a>
+
+            <label>Upload New File (Optional):</label>
+            <input type="file" name="file">
+
+            <button type="submit" class="btn">Update</button>
+        </form>
+
+        <a href="{% url 'home' %}" class="back-home">← Back to Home</a>
+    </div>
+
+</body>
+</html>

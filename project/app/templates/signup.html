@@ -1,0 +1,226 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <style>
+.bx{
+    color: rgb(255, 255, 255);
+    background-color: rgba(227, 220, 220, 0.148);
+    width: 300px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border-radius: 20px;
+    border: 1px solid rgb(255, 255, 255);
+    z-index: 0;
+    backdrop-filter: blur(10px);
+
+}
+input{
+    height: 25px;
+    border-radius: 8px;
+    width: 100%;
+    border:none;
+    outline: none;
+    border-bottom: 2px solid red;
+    caret-color: rgb(136, 136, 136);
+    background-color: transparent;
+    color: rgb(255, 255, 255);
+}
+input:not(:placeholder-shown) {
+    background:linear-gradient(90deg,rgb(255, 0, 0),rgb(203, 31, 1));
+
+}
+
+
+input::placeholder{
+    color:rgb(255, 255, 255);
+}
+input::after{
+    border: none;
+}
+
+button{
+    color: black;
+    background:linear-gradient(90deg,rgb(255, 0, 0),rgb(141, 4, 4));
+    padding: 5px 10px;
+    width: 200px;
+    border-radius: 8px;
+    cursor:pointer;
+    border: none;
+    height: 30px;
+}
+button:hover{
+    color: rgb(255, 0, 0);
+    background: rgb(0, 0, 0);
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: black;
+
+    
+    
+}
+a{
+    color: rgb(255, 0, 0);
+    text-decoration: none;
+}
+a:hover{
+    color: rgb(255, 255, 255);
+}
+h1{
+    color: rgb(255, 0, 0);
+
+}
+.bubble{
+    background:linear-gradient(180deg,rgb(255, 0, 0),rgb(141, 4, 4));
+        height: 40px;
+        width: 40px;
+        border-radius: 50%;
+        position: absolute;
+        animation:pop 2.5s ease-in-out  infinite ;
+        left: 5%;
+        top: 5%;
+    }
+    @keyframes pop{
+        0%{        transform: translateY(-1000px);
+        }
+        50%{        transform: translateY(0px);
+        }
+        100%{        transform: translateY(1000px);
+        }
+
+
+    }
+    .bubble:nth-child(1)
+    {
+        left: 50%;
+        top:50%;
+        height: 60px;
+        width:60px;
+
+    }
+    .bubble:nth-child(2)
+    {
+        left: 80%;
+        top:20%;
+        height: 90px;
+        width:90px;
+
+        animation-delay: 0.3s;
+    }
+    .bubble:nth-child(3)
+    {
+        left: 06%;
+        top:60%;
+        height: 70px;
+        width:70px;
+
+        animation-delay: 0.1s;
+    }
+    .bubble:nth-child(4)
+    {
+        left: 70%;
+        top:60%;
+        height: 60px;
+        width:60px;
+
+        animation-delay: 0.23s;
+
+    }
+    .bubble:nth-child(5)
+    {
+        left: 40%;
+        top:20%;
+
+        animation-delay: 0.42s;
+
+
+    }
+    .bubble:nth-child(6)
+    {
+        left: 20%;
+        top:20%;
+        height: 80px;
+        width:80px;
+
+    }
+    .bubble:nth-child(7)
+    {
+        left: 60%;
+        top:10%;
+        height: 30px;
+        width:30px;
+
+    }
+    .box{
+        background: rgb(253, 230, 230);
+        z-index: 2;
+        height: 100vh;
+        width: auto;
+    }
+    .bubble:nth-child(8)
+    {
+        left: 90%;
+        top:60%;
+        height: 40px;
+        width:40px;
+
+        animation-delay: 0.1s;
+    }
+    .bubble:nth-child(9)
+    {
+        left: 30%;
+        top:60%;
+        height: 30px;
+        width:30px;
+
+        animation-delay: 0.1s;
+    }
+    </style>
+</head>
+<body>
+
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+
+</div>
+
+    </style>
+</head>
+
+    </style>
+</head>
+<body>
+<div class="bx">
+    <h1>SIGNUP</h1>
+        {% for message in messages %}
+            <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required><br><br>
+            <input type="password" name="password" placeholder="Password" required><br><br>
+            <input type="email" name="email" placeholder="Email" required><br><br>
+            <input type="text" name="phone_number" placeholder="Phone Number" required><br><br>
+            <button type="submit">Signup</button>
+        </form>
+        <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p></div>
+
+</body>
+</html>

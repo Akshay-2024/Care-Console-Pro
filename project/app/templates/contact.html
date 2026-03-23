@@ -1,0 +1,449 @@
+{% extends 'base.html' %}
+{% block title%}CONTACT US
+{% endblock title%}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .shade4
+          {
+            color: #00e9af !important;
+          }
+          .contac{
+            display: flex;
+            height: 90.5vh;
+            width: 100%;
+            
+            
+          }
+          
+          .jnk{
+           display: flex;
+           flex-direction: column;
+           justify-content: center;
+           padding-left: 10%;
+
+            font-weight:bold;
+          }
+          .jnk >h1{
+            font-size:6em;
+          }
+          .pic
+          {
+            background-image: url("{% static 'bg4.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            width: 40%;
+          }
+          .faq{
+            background-color: black;
+            height: auto;
+            width: 100%;
+            padding-bottom: 60px;
+          }
+          .img >img{
+            height: 200px;
+            width: 200px;
+          }
+          .faq-img{
+            padding-top: 50px;
+            display: flex;
+            justify-content:center;
+            gap: 30px;
+            margin: 0px 100px;
+            
+          }
+          .faq-text{
+            font-size: 6em;
+            font-weight: bolder;
+            color: rgb(163, 217, 238);
+            padding-top: 20px;
+          }
+          .imge{
+            height: 50px;
+            width:50px;
+            background-image: url("{% static 'logowithout.png' %}");
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+           
+          }
+          .three{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 50px;
+            color: aliceblue;
+          }
+          .bx0,.bx1,.bx2{
+            height: 390px;
+            width: 350px;
+            background-color: black;
+            border: 3px solid white;
+            text-align:justify;
+            padding: 20px 35px;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0% 20px;
+            
+
+          }
+          .bx0:hover,.bx1:hover,.bx2:hover{
+            box-shadow: 4px 4px 6px rgb(69, 212, 255),-4px -4px 6px rgb(241, 32, 241);
+          }
+        .line{
+          height:2px;
+          background-color: rgb(255, 255, 255);
+          width: 90%;
+          display: flex;
+
+        }
+        .line{
+          margin-top: 30px;
+        }
+        .bx0 .line{
+          margin-top: 60px;
+
+        }
+        .bx0 p,.bx1 p,.bx2 p{
+          margin-top: 40px;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          font-size: medium;
+        }
+        .jnk button{
+          display: flex;
+          width: 300px;
+          border-radius: 30px;
+          color: aliceblue;
+          background-color: black;
+          font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+          font-weight: bold;
+          font-size: x-large;
+          cursor:auto;
+          margin-bottom: 30px;
+        }
+        .ccp{
+          padding: 8px;
+        }
+        .jnk p{
+          margin: 0px 25px 30px 0px;
+
+        }
+        footer{
+  background-image: url("{% static 'footer.jpg' %}");
+  height: auto;
+  width: 100%;
+  background-position:0 -80px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: aliceblue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ftrbx{
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+  padding-top: 100px;
+  align-items:flex-end;
+  justify-content: center;
+  
+
+}
+
+.wyt
+{
+  background-color: aliceblue;
+  height: 2px;
+  width: 70%;
+  margin-top: 20px;
+}
+.ftrbx > a{
+  text-decoration: none;
+  font-size: x-large;
+  font-weight: 100;
+  color: rgb(255, 255, 255);
+}
+.ftrbx > a:hover{
+            background: linear-gradient(120deg, rgb(69, 212, 255),rgb(241, 32, 241));
+            background-clip: text;
+            -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+          }
+.ftrtxt h1{
+  font-size:5em;
+  font-family:'Times New Roman', Times, serif;
+}
+.ftrtxt
+{
+  width: 500px;
+  margin-top: 50px;
+}
+.ftrtxt p{
+  font-size: 1.4em;
+  
+}
+.ftrbx > p{
+        background: linear-gradient(120deg, rgb(69, 212, 255),rgb(241, 32, 241));
+        background-clip: text;
+       -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+          }
+h3>a{
+  padding:0 20px;
+  color: aliceblue;
+}
+h3>a:hover{
+  background: linear-gradient(120deg, rgb(69, 212, 255),rgb(241, 32, 241));
+       background-clip: text;
+       -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+}
+        @media (max-width:1270px) {
+          footer{
+            flex-direction: column;
+            height: auto;
+            width: 100%;
+            background-image: none;
+            background-color: rgb(0, 0, 0);
+            padding: 0px 20px;
+          }
+
+
+        }
+        @media (max-width: 1150px) {
+          .faq{
+            height: auto;
+          }
+          .three{
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 50px;
+          }
+          .jnk >h1{
+            font-size:5em;
+          }
+
+          .ftrbx{
+            align-items: center;
+          }
+
+          }
+        
+        @media (max-width: 1140px) {
+          
+          .faq-text{font-size: 5em;
+          }
+          
+          
+
+        }
+        @media (max-width: 1050px) {
+          
+          .faq-text{font-size: 4em;
+          }
+
+
+          .img >img{
+            height: 150px;
+            width: 150px;
+
+          }
+          .jnk >h1{
+            font-size:4em;
+          }
+        }
+        @media (max-width:1000px){
+            .contac{
+              flex-direction: column;
+              height: auto;
+            }
+            .pic
+          { background-image: url("{% static 'bg4.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+            height:400px;
+
+          }
+          .jnk >h1{
+            font-size:4em;
+          }
+        }
+        @media (max-width: 900px) {
+
+          .img >img{
+            height: 100px;
+            width: 100px;
+
+          }
+          .jnk >h1{
+            font-size:3em;
+          }
+          .faq-img .img{padding-top: 25px;
+          }
+        }
+        @media (max-width: 800px) {
+
+          .faq-img .img{padding-top: 70px;
+          }
+          .three{
+
+            padding-bottom: 70px;
+          }
+          .jnk >h1{
+            font-size:2em;
+          }
+        }
+        @media (max-width: 700px) {
+
+.faq-img .img{padding-top: 70px;
+}
+.three{
+
+  padding-bottom: 70px;
+}
+.faq-text{
+  font-size:3em;
+  padding-top: 50px;
+}
+.footer{
+  width: 600px;
+}
+.ftrtxt{
+  width:auto;
+}
+.ftrtxt h1{
+  font-size: 3em !important;
+}
+.ftrtxt h3{
+  width:auto;
+ 
+}
+.ftrbx{
+  width: auto;
+}
+}
+
+#content {
+            display: none;
+        }
+        .loader {
+            height: 30px;
+            width: 30px;
+            border-radius: 80% 20%;
+            border: 6px solid white;
+            border-top-color: red;
+            animation: spin 0.4s ease-in-out infinite;
+            border-bottom-color: rgb(254, 253, 253);
+            border-left-color: transparent;
+            border-right-color: transparent;
+            z-index:9999;
+            
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .overflow{
+
+          overflow: hidden;
+          height: 100vh;
+          background-color: black;
+
+        }
+        .flxload{
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+        }
+    </style>
+    <script>
+      setTimeout(function() {
+          document.body.classList.remove("overflow")
+          document.getElementById('loader').style.display = 'none'; 
+          document.getElementById('flxload').style.display = 'none';  
+          document.getElementById('content').style.display = 'block';
+      
+      }, 2000);  
+    </script>
+</head>
+<body class="overflow">
+  <div class="flxload" id="flxload"><div class="loader" id="loader"></div></div>
+
+<div id="content">
+<div class="contac">
+<div class="jnk">
+  <button ><div class="imge"></div><div class="ccp">CARE CONSOLE PRO</div>
+  </button>
+  <h1>GOT <br> QUESTIONS?</h1><br>
+  <p>FIND ANSWERS TO QUESTIONS WE ALWAYS RECEIVE.
+    IF YOUR QUERY IS NOT THERE, SEND US A MESSAGE! <br><br>
+    WE’RE HERE TO HELP.</p></div>
+<div class="pic"></div>
+
+</div>
+<div class="faq">
+  <div class="faq-img">
+    <div class="img"><img src="{% static 'faq.png' %}" alt=""></div>
+    <div class="faq-text">GENERAL FAQS</div>
+  </div>
+ <div class="three">
+  <div class="bx0"><h3>What industries do you specialize in?</h3>
+    <div class="line"></div>
+    <p>An FAQ section is a great
+      way to present information
+      about your product or
+      service. Using the question-and-answer format makes it
+      more relatable to your users.
+
+      </p>
+    </div>
+  <div class="bx1"><h3>How does the design process work at your agency?</h3>
+    <div class="line"></div>
+    <p>An FAQ section is a great
+      way to present information
+      about your product or
+      service. Using the question-and-answer format makes it
+      more relatable to your users.</p>
+  </div>
+  <div class="bx2"><h3>What is the pricing structure for your services?</h3>
+    <div class="line"></div>
+    <p>An FAQ section is a great
+      way to present information
+      about your product or
+      service. Using the question-and-answer format makes it
+      more relatable to your users.</p>
+  </div>
+ </div>
+</div>
+<div class="ftrbox">
+<footer >
+
+<div class="ftrtxt">  
+  <h1>CARE <br> CONSOLE <br> PRO</h1>
+  <h3><a href="https://www.instagram.com/care_console_pro?igsh=MXJ1NHdjdjFsMnpiZA=="><i class="fa-brands fa-instagram"></i></a><a href="https://www.facebook.com/profile.php?id=61572268383446"><i class="fa-brands fa-facebook-f"></i></a><a href="https://x.com/Careconsolepro"><i class="fa-brands fa-x-twitter"></i></a></h3>
+  <p>The goal of this system is to provide a user-friendly,secure,and accessible platform for storing and managing medical records <br>in the cloud.The user interface should be designed to facilitate easy interaction,making it simple for users to upload,access, and manage their medical data</p></div>
+<div class="ftrbx"><a href="{% url 'features' %}">Features</a><div class="wyt"></div><a href="{% url 'about' %}">About us</a><div class="wyt"></div><a href="{% url 'qr' %}">Download app</a><div class="wyt"></div><a href="{% url 'info' %}">Contact me</a><div class="wyt"></div><a href="{% url 'home' %}">Go to home</a><div class="wyt"></div><br><br><br><p>&copy; 2025 Care Console Pro. All Rights Reserved.</p></div>
+
+</footer>
+</div>
+</div>
+</body>
+</html>
+{% endblock content %} 

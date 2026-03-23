@@ -1,0 +1,139 @@
+
+{% block cnt %}
+  <style>
+    
+
+
+    .card-container {
+      perspective: 1000px;
+      width: 300px; 
+      height: 300px;
+      border: 2px solid  #ffbb00;
+      box-shadow: 4px 4px 4px red;
+      border-radius: 20px;
+      
+    }
+    
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition: transform 0.2s;
+      border-radius: 20px;
+      background-color: transparent;
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      box-sizing: border-box;
+      border-radius: 20px;
+    }
+
+    .card-front {
+  
+      color: rgb(0, 0, 0);
+    }
+
+    .card-back {
+      
+      color: rgba(255, 255, 255, 0);
+      transform: rotateY(180deg);
+    }
+    p
+    {
+      color: #ffbb00;
+      margin: 10px 0;
+    }
+    h2, h3 {
+      margin: 10px 0;
+      
+      color: #ffffff;
+    }
+
+    .dsgn {
+      padding: 5px 20px;
+      border:2px solid #ffbb00;
+      background:#000000;
+      color: #00a2ff;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 10px;
+      margin: 10px 0;
+      width: 65%;
+      max-width: 250px;
+      filter: drop-shadow(2px 2px 5px #00a2ff)drop-shadow(-2px -2px 5px #00a2ff);
+      
+      
+    }
+
+    .dsgn:hover {
+      color: #ffbb00;
+      background:black;
+      border:2px solid #00a2ff;
+      box-shadow:none;
+      filter: drop-shadow(2px 2px 5px #ffbb00)drop-shadow(-2px -2px 5px #ffbb00);
+      
+
+    }
+    .action-btn {
+      background-color: #000000;
+      color: #00a2ff;
+    }
+
+    .action-btn:hover {
+      background-color: #000000;
+      color: #ffbb00;
+    }
+
+
+    .lyn
+    {
+        width:80%;
+        height: 2px;
+        background-color: #ffbb00;
+
+    }
+    body{
+      background-color: #1f1f1f !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <div class="card" id="flipCard">
+      <div class="card-front">
+        <h2>Welcome!</h2>
+        <p>Lets try it out ,</p>
+        <button class="dsgn" id="getStartedBtn">Get Started</button>
+      </div>
+      <div class="card-back">
+        <button class="dsgn" onclick="window.location.href='{% url 'qr' %}';" class="action-btn">Download App</button><br>
+        <div class="lyn"></div><br>
+        <button class="dsgn"  class="action-btn" onclick="window.location.href='{% url 'signup' %}';">Sign Up</button>
+        <h4>OR</h4>
+        <button class="dsgn" class="action-btn" onclick="window.location.href='{% url 'login' %}';">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('getStartedBtn').addEventListener('click', function() {
+      const card = document.getElementById('flipCard');
+      card.style.transform = 'rotateY(180deg)';
+    });
+  </script>
+
+{% endblock cnt %}

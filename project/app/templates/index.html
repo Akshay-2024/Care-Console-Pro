@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+{% block title %}
+CARE CONSOLE PRO
+{% endblock title %}
+
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+    .navbar-light .navbar-toggler
+    {
+        width:55px;
+    }
+    .flxrw
+    {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        height: 90vh;
+        backdrop-filter: blur(10px);
+    }
+    @media (max-width: 800px) {
+        .flxrw{
+            flex-direction: column;
+        }
+    }
+    .flxbx
+    {
+        background: #f8f9fa;
+        width: 330px;
+        height: 300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #ffffff;
+        border:inset 2px 2px 4px red;
+        
+    }
+    .getstrtd{
+        color: rgb(0, 0, 0) !important;
+        font-weight: bold;
+        background-color: rgb(255, 217, 0) !important;
+        padding: 15px 55px !important;
+        border-radius: 35px;
+        text-decoration: none !important;
+    }
+    .getstrtd:hover{
+        color: rgb(0, 60, 255) !important;
+        background-color: rgb(0, 225, 255) !important;
+
+    }
+    .clr{
+        background-color: transparent !important;
+    }
+    body{
+            background-color: #1f1f1f !important;
+            height: 100vh;
+
+            width: 100%;
+    }
+
+    span{
+        color: #ffbb00;
+    }
+    .shade1
+          {
+            color: #1900ff !important;
+          }
+          i{
+            color: rgb(255, 255, 255);
+          }
+</style>
+</head>
+<body>
+    
+</body>
+
+<div class="flxrw">
+    <div class="flxbx clr">
+        <h1><span>Your Health, </span>Securely  Stored <span>&</span> Easily <span>Accessible</span></h1>
+    <i>Manage your medical records anywhere, anytime, with complete control.</i>
+    </div>
+    
+        {% include 'getstarted.html' %}
+        {% block cont %}
+        {% endblock cont %}
+    
+</div>
+{% endblock content %}
+
+
+
